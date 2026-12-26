@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday! 🎂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f7f0ff;
+    color: #514467;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+section {
+    padding: 80px 20px;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #e7dcff, #fff0f5, #e1f1ff);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 8vw, 65px);
+    animation: muncul 2s ease;
+}
+
+.hero p {
+    margin-top: 15px;
+    font-size: 17px;
+}
+
+/* BUTTON */
+button {
+    border: none;
+    padding: 13px 27px;
+    margin-top: 25px;
+    border-radius: 30px;
+    background: #9c80d8;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #8063bd;
+}
+
+/* TITLES */
+.emoji {
+    font-size: 75px;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+.title {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.message {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+/* CAKE */
+.cake {
+    font-size: 100px;
+    margin: 30px;
+    animation: bounce 2s infinite;
+}
+
+/* PORTRAIT PHOTO GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 200px));
+    justify-content: center;
+    gap: 20px;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px #0002;
+    transition: .4s;
+    cursor: pointer;
+}
+
+.gallery img:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+/* LETTER */
+.letter {
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px #0001;
+    display: none;
+    line-height: 1.9;
+    animation: muncul 1s;
+}
+
+.letter.show {
+    display: block;
+}
+
+/* FOOTER */
+footer {
+    padding: 30px;
+    background: #e7dcff;
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: terbang 6s linear forwards;
+    z-index: 5;
+}
+
+/* CONFETTI */
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* MUSIC BUTTON */
+.music-control {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 20;
+    background: white;
+    color: #8063bd;
+    padding: 10px 15px;
+    border-radius: 30px;
+    box-shadow: 0 3px 12px #0002;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ANIMATIONS */
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes terbang {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    section {
+        padding: 65px 18px;
+    }
+
+    .title {
+        font-size: 27px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 0 5px;
+    }
+
+    .gallery img {
+        aspect-ratio: 3 / 4;
+        height: auto;
+    }
+
+    .letter {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC CONTROL -->
+<button class="music-control" id="musicButton" onclick="toggleMusic()">
+    🎵 Music: OFF
+</button>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="emoji">🎂</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <p>hari spesial untuk seseorang yang spesial ✨</p>
+
+    <button onclick="mulai()">
+        Open Your Surprise 💌
+    </button>
+
+</section>
+
+<!-- BIRTHDAY MESSAGE -->
+<section>
+
+    <div class="emoji">🎀</div>
+
+    <h2 class="title">Happy Birthday, Adikku!</h2>
+
+    <p class="message">
+        hari ini adalah hari spesial buat kamu.
+        selamat bertambah usia!
+
+        semoga semua hal baik selalu datang
+        menghampiri kamu.
+
+        semoga kamu selalu diberikan kebahagiaan,
+        kesehatan, dan keberuntungan.
+
+        jangan lupa bahagia, ya! 💗
+    </p>
+
+</section>
+
+<!-- BIRTHDAY CAKE -->
+<section>
+
+    <h2 class="title">Make a Wish! 🎂</h2>
+
+    <div class="cake">🎂</div>
+
+    <p>
+        tutup mata sebentar, lalu buat permohonan terbaikmu!
+    </p>
+
+    <button onclick="ledakan()">
+        Celebrate! 🎉
+    </button>
+
+</section>
+
+<!-- PHOTO GALLERY -->
+<section>
+
+    <h2 class="title">Our Memories 📸</h2>
+
+    <p>
+        beberapa foto kenangan yang bisa kamu simpan.
+    </p>
+
+    <div class="gallery">
+
+        <img src="foto1.jpg" alt="Kenangan 1">
+
+        <img src="foto2.jpg" alt="Kenangan 2">
+
+        <img src="foto3.jpg" alt="Kenangan 3">
+
+        <img src="foto4.jpg" alt="Kenangan 4">
+
+        <img src="foto5.jpg" alt="Kenangan 5">
+
+        <img src="foto6.jpg" alt="Kenangan 6">
+
+    </div>
+
+</section>
+
+<!-- LETTER -->
+<section>
+
+    <h2 class="title">A Little Letter 💌</h2>
+
+    <p>
+        ada sedikit pesan yang ingin disampaikan...
+    </p>
+
+    <button onclick="bukaSurat()">
+        Buka Surat 💌
+    </button>
+
+    <div class="letter" id="surat">
+
+        <h2>Dear Little Sister 💗</h2>
+
+        <br>
+
+        selamat ulang tahun, adek!
+
+        <br><br>
+
+        makasih sudah hadir dan menjadi bagian
+        dari hari-hari yang mungkin awalnya biasa saja.
+
+        walaupun kita cuma kenal secara online,
+        semoga persaudaraan ini tetap menjadi
+        kenangan yang menyenangkan.
+
+        <br><br>
+
+        jangan terlalu keras sama diri sendiri.
+        kalau ada hari yang berat, ingat kalau
+        masih banyak hari baik yang menunggu.
+
+        <br><br>
+
+        semoga cita-citamu tercapai,
+        semoga senyummu tidak mudah hilang,
+        dan semoga kamu selalu dikelilingi
+        orang-orang baik.
+
+        <br><br>
+
+        <b>Once again, Happy Birthday! 🎂</b>
+
+        <br>
+
+        From your online brother. 💙
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    Made with 💗 just for you.
+
+    <br>
+
+    © Birthday Surprise
+
+</footer>
+
+<script>
+
+// MUSIC SYSTEM
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
+
+function playMusic() {
+
+    music.volume = 0.5;
+
+    music.play().then(() => {
+
+        musicButton.innerHTML = "🎵 Music: ON";
+
+    }).catch(error => {
+
+        musicButton.innerHTML = "🎵 Play Music";
+
+        console.log("Musik belum bisa diputar:", error);
+
+    });
+
+}
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        playMusic();
+
+    } else {
+
+        music.pause();
+
+        musicButton.innerHTML = "🎵 Music: OFF";
+
+    }
+
+}
+
+// OPEN SURPRISE
+function mulai() {
+
+    playMusic();
+
+    window.scrollTo({
+        top: window.innerHeight,
+        behavior: "smooth"
+    });
+
+    ledakan();
+
+}
+
+// LETTER
+function bukaSurat() {
+
+    document.getElementById("surat").classList.toggle("show");
+
+}
+
+// FLOATING HEARTS
+setInterval(() => {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = [
+        "💗",
+        "💜",
+        "💙",
+        "✨",
+        "🌸"
+    ][Math.floor(Math.random() * 5)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+
+        heart.remove();
+
+    }, 6000);
+
+}, 500);
+
+// CONFETTI SYSTEM
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+}
+
+window.addEventListener("resize", resize);
+
+resize();
+
+function ledakan() {
+
+    for (let i = 0; i < 130; i++) {
+
+        particles.push({
+
+            x: Math.random() * canvas.width,
+            y: -20,
+
+            size: Math.random() * 8 + 3,
+
+            speed: Math.random() * 5 + 2,
+
+            angle: Math.random() * 6,
+
+            color: [
+                "#b99bea",
+                "#f7a9c4",
+                "#8fc8ef",
+                "#ffe18c"
+            ][Math.floor(Math.random() * 4)]
+
+        });
+
+    }
+
+}
+
+function animate() {
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    particles.forEach((p, i) => {
+
+        p.y += p.speed;
+
+        p.x += Math.sin(p.angle) * 2;
+
+        p.angle += 0.04;
+
+        ctx.fillStyle = p.color;
+
+        ctx.fillRect(
+            p.x,
+            p.y,
+            p.size,
+            p.size
+        );
+
+        if (p.y > canvas.height) {
+
+            particles.splice(i, 1);
+
+        }
+
+    });
+
+    requestAnimationFrame(animate);
+
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
